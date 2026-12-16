@@ -39,6 +39,7 @@ class LichChup:
         self.ds_chup.append(ma_don)
         self._lich_su.push(("dat", ma_don))
         # HOAN_THIEN (Mục 4.4)
+        self._lam_lai = ArrayStack()
 
     def huy_chup(self, ma_don):
         """Huỷ lần xuất hiện đầu tiên của ma_don, ghi ("huy", ma_don, vi_tri), trả True.
@@ -47,12 +48,11 @@ class LichChup:
         # HOAN_THIEN
         if ma_don in self.ds_chup:
             vi_tri = self.ds_chup.index(ma_don)
-            self.ds_chup.pop(ma_don)
+            self.ds_chup.pop(vi_tri)
             self._lich_su.push(("huy", ma_don, vi_tri))
+            self._lam_lai = ArrayStack()
             return True
-
         return False
-
 
     def hoan_tac(self):
         """Bỏ thao tác gần nhất, đưa danh sách về trạng thái trước thao tác đó, trả về mã đơn chụp.
@@ -79,13 +79,16 @@ class LichChup:
         # HOAN_THIEN
         if self._lam_lai.is_empty():
             return None
+        
         thao_tac = self._lam_lai.pop()
-        ma_don = thao_tac[1]
+        self._lich_su.push(thao_tac)
 
         if thao_tac[0] == "dat":
+            ma_don = thao_tac[1]
             self.ds_chup.append(ma_don)
             return ma_don
         elif thao_tac[0] == "huy":
+            ma_don = thao_tac[1]
             vi_tri = thao_tac[2]
             self.ds_chup.pop(vi_tri)
             return ma_don

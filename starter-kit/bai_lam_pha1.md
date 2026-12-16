@@ -3,7 +3,7 @@
 - **Mã đề:** 07
 - **Họ tên: Nguyễn Ngọc Khang**
 - **Lớp: HCM_KS25_CNTT6**
-- **Link repository:**
+- **Link repository: [github.com/IT301A-KS25-CTDL-GT-NguyenNgocKhang/HCM_KS25_CNTT6_CTDL-GT_H01](https://github.com/IT301A-KS25-CTDL-GT-NguyenNgocKhang/HCM_KS25_CNTT6_CTDL-GT_H01)**
 - **Hệ điều hành (Windows/macOS): Windows 10**
 - **Phiên bản Python (gõ `python --version`): 3.12.10**
 
@@ -13,7 +13,7 @@
 | ----------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | tim_cap_doi | O(n)                                    | Dùng vòng lặp theo độ dài n danh sách, mỗi vòng lặp tốn O(n)                                                                                                                                     |
 | loc_trung   | O(n^2)                                  | Dùng vòng lặp duyệt các phần tử trong danh sách, trong điều kiện if `cap_doi["ma_don"] not in ket_qua` Cần duyệt trong mãng ket_qua để kiểm tra có mã đơn chụp trước đó chưa  |
-| goi_het     | O(n)                                    | Duyệt tuần tự các cặp đôi trong danh sách và xóa ở đầu (xóa đầu tốn O(1) khấu hao)                                                                                                          |
+| goi_het     | O(n)                                    | Duyệt tuần tự các cặp đôi trong danh sách và xóa ở đầu (xóa đầu tốn O(1) khấu hao )                                                                                                        |
 
 ## 4.2. Hàng cặp đôi chờ chụp
 
